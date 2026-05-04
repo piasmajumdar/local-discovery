@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Discovery</title>
+    <link rel="shortcut icon" href="./image/LD_logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style/style.css">
+</head>
+
+<body class="open-sans">
+    <!-- Header -->
+    <header class="pt-5 bg-gray-700 text-white border-b border-[#b8a9a9] px-2">
+        <!-- Navbar -->
+        <nav class="container mx-auto flex justify-between">
+            <div>
+                <!-- Title logo -->
+                <div class="mb-5">
+                    <a href="./index.html">
+                        <h4 class="text-3xl font-bold"><span class="text-[red]">Local</span> Discovery</h4>
+                    </a>
+                </div>
+            </div>
+            <!-- Nav right side buttons -->
+            <div>
+                <ul class="flex gap-4">
+                    <li class="btn-list-shop hover:bg-[#b4afaf59] p-2  rounded-md cursor-pointer text-[18px]"><a
+                            href=""><i class="fa-solid fa-shop"></i> List your shop</a>
+                    </li>
+                    <a href="./login.html">
+                        <li
+                            class="btn-login bg-linear-to-r from-[#ff8938] to-[#ff0000] text-white font-bold p-2 w-[100px] hover:shadow-lg text-center rounded-md cursor-pointer text-[18px]">
+                            Login</li>
+                    </a>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero-Banner -->
+    <section class="container mt-10 mx-auto flex flex-col lg:flex-row gap-10 items-center justify-between px-2">
+        <!-- Search Section -->
+        <div>
+            <h3 class="manrope my-5 text-[2rem] font-semibold">What are you looking for today?</h3>
+            <p class="manrope my-5 text-[1.2rem]">Find what you need near you...</p>
+            <div class="flex flex-wrap gap-1 items-center">
+                <input placeholder="Search for shops, services, or essentials..." type="search" name="search"
+                    onkeydown="handleEnter(event)" id="search-box" class="border-2 border-[#5b5454] w-60 lg:w-100 h-15 rounded-md shadow-md p-2">
+
+                <!-- Dropdown Location -->
+                <div class="relative inline-block text-left">
+                    <!-- Button -->
+                    <button id="cityBtn"
+                        class="flex items-center gap-2 px-4 py-2 ml-2 bg-white border rounded-lg shadow-sm hover:bg-gray-50 focus:outline-none">
+                        <span id="selected-city">Vijayawada</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown -->
+                    <div id="cityDropdown"
+                        class="hidden absolute left-0 sm:left-auto lg:-right-8 mt-2 ml-2.5 w-56 bg-white border rounded-lg shadow-lg z-50">
+
+                        <div class="py-1 ml-[5px]">
+                            <div class="city-item px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                Vijayawada
+                            </div>
+                            <div class="city-item px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                Amaravathi
+                            </div>
+                            <div class="city-item px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                Guntur
+                            </div>
+                            <div class="city-item px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                Visakhapatnam
+                            </div>
+                            <div class="city-item px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                Hyderabad
+                            </div>
+                            <hr>
+                            <div id="useLocation"
+                                class="px-4 py-2 hover:bg-gray-100 cursor-pointer text-blue-600 font-medium">
+                                <i class="fa-solid fa-location-crosshairs"></i> Use Current Location
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <select class="border p-2 rounded">
+                        <option>Select city</option>
+                        <option>Delhi</option>
+                        <option>Mumbai</option>
+                        <option>Kolkata</option>
+                    </select> -->
+
+
+                <!-- Search button -->
+                <button onclick="goToSearch()" id="search-btn"
+                    class="text-lg py-2 px-5 ml-2 text-white font-semibold cursor-pointer  bg-linear-to-r from-[#ff8938] to-[#ff0000] rounded-md shadow-lg">Search
+                    <i class="fa-solid fa-magnifying-glass-location"></i></button>
+            </div>
+        </div>
+
+        <!-- hero-card-container -->
+        <div id="hero-card-container" class="flex gap-2 justify-end">
+            <!-- card -->
+            <a href="">
+                <div class="h-[300px] w-[200px] bg-[url(./image/vegetables.jpg)] rounded-lg text-white p-5">
+                    <div class="bg-[#3e9f3cc5] p-2 rounded-lg">
+                        <h3 class="text-2xl font-bold pb-3">Fresh Vegetables</h3>
+                        <p>Find nearby vegetable markets and street vendors.</p>
+                    </div>
+                </div>
+            </a>
+            <!-- card -->
+            <a href="">
+                <div class="h-[300px] w-[200px] bg-[url(./image/restaurant.jpg)] rounded-lg text-white p-5">
+                    <div class="bg-[#9f413cc5] p-2 rounded-lg">
+                        <h3 class="text-2xl font-bold pb-3">Search Restaurants</h3>
+                        <p>Find nearby cafés, tiffin centers, and budget meals.</p>
+                    </div>
+                </div>
+            </a>
+            <!-- card -->
+            <a href="">
+                <div class="h-[300px] w-[200px] bg-[url(./image/medicine.jpg)] rounded-lg text-white p-5">
+                    <div class="bg-[#3c629fc5] p-2 rounded-lg">
+                        <h3 class="text-2xl font-bold pb-3">Find Medical Stores</h3>
+                        <p>Locate trusted pharmacies and 24×7 medicine shops.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+
+
+    </section>
+
+
+    <!-- Categories -->
+    <section class="container mx-auto my-20 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- food section -->
+        <div class="food-daily-needs p-2 border border-[#cbc2c283] rounded-lg">
+            <h2 class="font-bold text-lg py-4">Food & Daily Needs</h2>
+
+            <div class="card-container flex flex-wrap gap-8">
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/restaurant-2.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Restaurants</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/tiffin.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Tiffin Centers</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/street-food-2.png" alt="" class="w-20 h-20 mx-auto rounded-lg">
+                            <p class="font-semibold text-[#5f5f5f]">Street Food</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/cafe.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Cafés</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/bakery.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Bakeries</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/sweet-2.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Sweet Shops</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/juice.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Juice Centers</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/tea.webp" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Tea Stalls</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/grocery-2.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Grocery Stores</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/supermarket.jpg" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Supermarkets</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/vegetables.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Vegetables</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/fruit-shop.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Fresh Fruits</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/dairy.webp" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Dairy Shops</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/meat-3.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Meat Shops</p>
+                        </div>
+                    </div>
+                </a>
+                <!-- card -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/fish.jpg" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Fish Markets</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!--Useful Categories-->
+        <div class="useful-shops p-2 border border-[#cbc2c283] rounded-lg">
+            <h2 class="font-bold text-lg py-4">Useful Categories</h2>
+
+            <div class="card-container flex flex-wrap gap-8">
+                <!-- Xerox & Printing -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Xerox.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Xerox & Printing</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Tailors -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Tailors.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Tailors</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Key Makers -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Keymakers.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Key Makers</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Shoe Repair -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Shoe_repair.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Shoe Repair</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Ironing Services -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Ironing_services.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Ironing Services</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Gas Agencies -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Gas.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Gas Agencies</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- ATM Nearby -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/atm.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">ATM Nearby</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Internet Café -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Internet_cafe.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Internet Café</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Recharge Shops -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Recharges.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Recharge Shops</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <!--Living & Accommodation -->
+        <div class="living-accommodation p-2 border border-[#cbc2c283] rounded-lg">
+            <h2 class="font-bold text-lg py-4">Living & Accommodation</h2>
+
+            <div class="card-container flex flex-wrap gap-8">
+                <!-- PG/Hostels -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Hostels.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">PG/Hostels</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Rental Rooms -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Rent.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Rental Rooms</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Apartments for Rent -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/apartments.png" alt="" class="w-15 h-15 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Apartments for Rent</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Estate Agents -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Estates.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Estate Agents</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Home Decor -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Home_Decors.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Home Decor</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Furniture Stores -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Furniture_Stores.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Furniture Stores</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Interior Designers -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Interior_Desgner.png" alt="" class="w-15 h-15 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Interior Designers</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- House Cleaning -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/House_Cleaning.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">House Cleaning</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Water Suppliers -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Water_Suppliers.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Water Suppliers</p>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <!--Health & Medical -->
+        <div class="health-medical p-2 border border-[#cbc2c283] rounded-lg">
+            <h2 class="font-bold text-lg py-4">Health & Medical</h2>
+
+            <div class="card-container flex flex-wrap gap-8">
+                <!-- Hospitals -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Hospitals.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Hospitals</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Clinics -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Clinics.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Clinics</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Medical Stores -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Medical_Stores.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Medical Stores</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Dentists -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Dentists.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Dentists</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Diagnostic Labs -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Diagnostic_labs.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Diagnostic Labs</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Physiotherapy -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Physiotheraphy.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Physiotherapy</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Eye Clinics -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Eye_clinics.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f55f5f]">Eye Clinics</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Veterinary Clinics -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Veternary_clinics.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Veterinary Clinics</p>
+                        </div>
+                    </div>
+                </a>
+
+
+            </div>
+        </div>
+        <!-- Education & Career -->
+        <div class="education p-2 border border-[#cbc2c283] rounded-lg">
+            <h2 class="font-bold text-lg py-4">Education & Career</h2>
+
+            <div class="card-container flex flex-wrap gap-8">
+                <!-- Schools -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/School.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Schools</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Colleges -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Colleges.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Colleges</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Coaching Centers -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Colleges.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Coaching Centers</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Tuition Classes -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Tution.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Tuition Classes</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Driving Schools -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Driving_schools.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Driving Schools</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Study Abroad Consultants -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/abroad.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Study Abroad Consultants</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Computer Training -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Computer_training.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Computer Training</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Libraries -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Libraries.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Libraries</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Repair & Services -->
+        <div class="repair-services p-2 border border-[#cbc2c283] rounded-lg">
+            <h2 class="font-bold text-lg py-4">Repair & Services</h2>
+
+            <div class="card-container flex flex-wrap gap-8">
+                <!-- Mobile Repair -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Mobile_Repair.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Mobile Repair</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Laptop Repair -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Laptop_Repair.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Laptop Repair</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Electricians -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Electricians.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Electricians</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Plumbers -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Plumbers.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Plumbers</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Car Repair -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Car_repair.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Car Repair</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Bike Service -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Bike_services.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Bike Service</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- AC Repair -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/ac_repair.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">AC Repair</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Laundry Services -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Laundry_Services.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Laundry Services</p>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Events & Miscellaneous -->
+        <div class="events-manager p-2 border border-[#cbc2c283] rounded-lg">
+            <h2 class="font-bold text-lg py-4">Events & Miscellaneous</h2>
+
+            <div class="card-container flex flex-wrap gap-8">
+                <!-- Event Organisers -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Events.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Event Organisers</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Wedding Planning -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Wedding.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Wedding Planning</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Rent & Hire -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Rent.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Rent & Hire</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Packagers & Movers -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Packers and_movers.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Packagers & Movers</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Courier Services -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Courier.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Courier Services</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Photographers -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Photographers.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Photographers</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Gym -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Gym.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Gym</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Pet Shops -->
+                <a href="">
+                    <div
+                        class="h-[120px] w-[120px] text-center border border-[#a29b9b83] rounded-lg flex justify-center items-center hover:shadow-md">
+                        <div>
+                            <img src="./image/png/Pet_shops.png" alt="" class="w-20 h-20 mx-auto">
+                            <p class="font-semibold text-[#5f5f5f]">Pet Shops</p>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 pt-12 pb-6 mt-16">
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+
+            <!-- Brand Section -->
+            <div>
+                <h2 class="text-2xl font-bold text-white">Local Discovery</h2>
+                <p class="mt-4 text-sm text-gray-400">
+                    Find nearby shops, daily essentials, and trusted services instantly.
+                    Designed for Indian cities like Vijayawada and beyond.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Home</a></li>
+                    <li><a href="#" class="hover:text-white transition">Categories</a></li>
+                    <li><a href="#" class="hover:text-white transition">Trending Shops</a></li>
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-4">Support</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+                    <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Report a Shop</a></li>
+                    <li><a href="#" class="hover:text-white transition">FAQs</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-4">Stay Updated</h3>
+                <p class="text-sm text-gray-400 mb-4">
+                    Subscribe to get updates on new shops and features.
+                </p>
+
+                <div class="flex">
+                    <input type="email" placeholder="Enter your email"
+                        class="w-full px-3 py-2 rounded-l-md bg-gray-800 text-sm focus:outline-none">
+                    <button class="bg-blue-600 px-4 py-2 rounded-r-md hover:bg-blue-700 transition text-sm">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-400 relative">
+
+            © <span id="year"></span> Local Discovery. All rights reserved.
+
+            <!-- Back To Top Button -->
+            <button id="backToTop"
+                class="absolute right-6 top-1/2 -translate-y-1/2 bg-blue-600 text-white px-3 py-2 rounded-full hover:bg-blue-700 transition hidden">
+                ↑
+            </button>
+
+        </div>
+
+    </footer>
+
+
+    <script src="./js/index.js"></script>
+</body>
+
+</html>
